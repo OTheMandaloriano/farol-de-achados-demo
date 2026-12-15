@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farol de Achados — painel pessoal de ofertas</title>
+<meta name="description" content="Painel pessoal que reúne ofertas de afiliado e mostra a foto oficial do produto, usando apenas leitura na API do Mercado Livre.">
+<style>
+  :root{
+    --tinta:#0B2B33; --tinta2:#33555C; --tinta3:#6B8188;
+    --fundo:#F7F3EA; --sup:#FFFFFF; --linha:#E6DECE;
+    --acao:#07313A; --menta:#26D4C4; --ambar:#F6B540;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--tinta);
+       font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--linha);background:var(--sup)}
+  header .wrap{display:flex;align-items:center;gap:12px;padding:16px 22px}
+  header strong{font-size:17px;letter-spacing:-.01em}
+  header span{display:block;font:12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--tinta3)}
+  main{padding:44px 0 24px}
+  .eyebrow{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--tinta3);text-transform:uppercase;margin:0 0 14px}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+  .lead{font-size:18px;color:var(--tinta2);max-width:44em;margin:0 0 8px}
+  h2{font-size:19px;letter-spacing:-.01em;margin:38px 0 10px}
+  h2:first-of-type{margin-top:30px}
+  p{margin:0 0 12px;color:var(--tinta2)}
+  ul{margin:0 0 12px;padding-left:20px;color:var(--tinta2)}
+  li{margin:5px 0}
+  code{font:13px/1.4 ui-monospace,Menlo,monospace;background:#EDE7D8;border:1px solid var(--linha);
+       border-radius:6px;padding:1px 5px;color:#123}
+  figure{margin:26px 0 8px;background:var(--sup);border:1px solid var(--linha);border-radius:16px;
+         overflow:hidden;box-shadow:0 18px 40px -32px rgba(7,49,58,.55)}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{font-size:12.5px;color:var(--tinta3);padding:10px 16px;border-top:1px solid var(--linha);background:#FCFAF4}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:14px 0 4px}
+  .card{background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:16px 18px}
+  .card h3{margin:0 0 6px;font-size:14.5px;letter-spacing:-.01em}
+  .card p{margin:0;font-size:14px}
+  .tag{display:inline-block;font:700 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;
+       text-transform:uppercase;border-radius:999px;padding:5px 9px;margin-bottom:9px}
+  .ok{background:#D9F5EE;color:#0A5B4E}
+  .no{background:#FBE6DC;color:#8A3B1C}
+  footer{margin-top:40px;border-top:1px solid var(--linha);padding:18px 0 46px;font-size:13px;color:var(--tinta3)}
+  a{color:#0A5B4E}
+  .nota{background:#FFF8E6;border:1px solid #F3DFAF;border-radius:12px;padding:14px 16px;font-size:14px;color:#5C4715}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <svg width="34" height="34" viewBox="0 0 96 96" aria-hidden="true">
+      <rect width="96" height="96" rx="20" fill="#07313A"/>
+      <path d="M62 18 91 28l-8 8 4 9-25-7Z" fill="#F6B540"/>
+      <circle cx="77" cy="29" r="3" fill="#07313A"/>
+      <path d="M43 8h10l4 13H39Z" fill="#F6B540"/>
+      <path d="M34 23h28l8 60H26Z" fill="#26D4C4"/>
+      <rect x="30" y="44" width="36" height="25" rx="11" fill="#07313A"/>
+      <rect x="38" y="50" width="6" height="11" rx="3" fill="#FFFFFF"/>
+      <rect x="52" y="50" width="6" height="11" rx="3" fill="#FFFFFF"/>
+      <path d="M43 64q5 4 10 0" stroke="#F6B540" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M23 83h50v7H23z" fill="#26D4C4"/>
+    </svg>
+    <div>
+      <strong>Farol de Achados</strong>
+      <span>@FaroldeAchados</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Aplicativo pessoal · uso próprio</p>
+  <h1>Um painel para organizar as ofertas que eu divulgo.</h1>
+  <p class="lead">
+    O Farol de Achados reúne os produtos que eu indico como afiliado, mostra preço, cupom e a
+    <strong>foto oficial do produto</strong>, e gera a vitrine e os cards que eu publico nos meus grupos.
+    É uma ferramenta de uma pessoa só, rodando com a minha própria conta.
+  </p>
+
+  <figure>
+    <img src="vitrine.jpg" alt="Tela da vitrine do Farol de Achados com ofertas, cupons e fotos de produto" width="1280" height="1341">
+    <figcaption>Captura da interface real: a vitrine gerada pelo painel, com cupons ativos e fotos dos produtos.</figcaption>
+  </figure>
+
+  <h2>O que o aplicativo faz com a API do Mercado Livre</h2>
+  <ul>
+    <li>Autentica com OAuth 2.0 (<code>authorization_code</code>) na conta do próprio dono do aplicativo.</li>
+    <li>Faz chamadas <code>GET</code> em <code>/products/{id}</code> e <code>/products/{id}/items</code> para ler <em>nome, preço e URL da imagem</em> de um anúncio que eu mesmo indiquei.</li>
+    <li>Guarda o <code>access_token</code> e o <code>refresh_token</code> no servidor local e renova o token quando expira.</li>
+    <li>Exibe esses dados no meu painel privado e na minha vitrine pública de ofertas.</li>
+  </ul>
+
+  <h2>O que ele não faz</h2>
+  <ul>
+    <li>Não publica, não edita e não pausa anúncios: nenhuma chamada <code>POST</code>, <code>PUT</code> ou <code>DELETE</code>.</li>
+    <li>Não acessa dados de outras contas, vendedores ou compradores.</li>
+    <li>Não envia mensagens em nome de ninguém.</li>
+    <li>Não compartilha nem vende dados com terceiros.</li>
+  </ul>
+
+  <h2>Quem usa e onde roda</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="tag ok">Escopo</span>
+      <h3>Um usuário</h3>
+      <p>Somente eu, com a minha conta. Não há cadastro público, nem multiusuário, nem acesso de terceiros.</p>
+    </div>
+    <div class="card">
+      <span class="tag ok">Permissão</span>
+      <h3>Somente leitura</h3>
+      <p>O aplicativo solicita apenas permissão de leitura (<code>GET</code>). Escrita fica de fora por decisão de projeto.</p>
+    </div>
+    <div class="card">
+      <span class="tag ok">Instalação</span>
+      <h3>Servidor próprio</h3>
+      <p>Aplicação Next.js com banco SQLite no meu servidor. As credenciais ficam no banco local, não em nuvem de terceiros.</p>
+    </div>
+  </div>
+
+  <h2>Por que a foto oficial importa</h2>
+  <p>
+    Cada oferta precisa mostrar a imagem do produto certo. O painel usa a URL de imagem devolvida pela
+    própria API do marketplace e recusa qualquer imagem que não venha do CDN oficial da loja — assim nenhum
+    produto errado aparece no lugar do outro.
+  </p>
+
+  <div class="nota">
+    Página de apresentação do aplicativo, mantida pelo desenvolvedor. A interface mostrada é a versão em uso
+    no meu próprio servidor.
+  </div>
+</main>
+
+<footer class="wrap">
+  Farol de Achados · aplicativo pessoal de curadoria de ofertas · página de demonstração
+</footer>
+</body>
+</html>

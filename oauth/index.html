@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autorização recebida — Farol de Achados</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{--tinta:#0B2B33;--tinta2:#33555C;--tinta3:#6B8188;--fundo:#F7F3EA;--sup:#FFF;--linha:#E6DECE;--acao:#07313A;--menta:#26D4C4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--tinta);
+       font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:56px 22px 64px}
+  h1{font-size:clamp(24px,4vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+  p{color:var(--tinta2);margin:0 0 14px}
+  .card{background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:18px;margin:18px 0;
+        box-shadow:0 18px 40px -34px rgba(7,49,58,.5)}
+  .rotulo{font:700 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta3);margin:0 0 8px}
+  .valor{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;background:#F4EFE3;
+         border:1px solid var(--linha);border-radius:10px;padding:11px 12px;color:#123}
+  button{margin-top:12px;border:0;border-radius:10px;background:var(--acao);color:#fff;
+         font:600 13px/1 ui-sans-serif,system-ui,sans-serif;padding:11px 16px;cursor:pointer}
+  button.sec{background:#E9E2D2;color:#123}
+  button:active{transform:translateY(1px)}
+  .estado{display:inline-block;font:700 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;
+          text-transform:uppercase;border-radius:999px;padding:6px 10px;margin-bottom:14px}
+  .ok{background:#D9F5EE;color:#0A5B4E}
+  .erro{background:#FBE6DC;color:#8A3B1C}
+  ol{padding-left:20px;color:var(--tinta2)}
+  li{margin:6px 0}
+  .nota{font-size:13px;color:var(--tinta3)}
+  a{color:#0A5B4E}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="estado" class="estado ok">Autorização recebida</div>
+  <h1 id="titulo">Copie o código e cole no painel.</h1>
+  <p id="explicacao">
+    O Mercado Livre devolveu o código de autorização. Cole-o no painel do Farol de Achados,
+    no campo “Cole aqui a URL de retorno”, para concluir a conexão.
+  </p>
+
+  <div class="card" id="bloco-codigo">
+    <p class="rotulo">Código de autorização (code)</p>
+    <div class="valor" id="code">—</div>
+    <button id="copiar-code" type="button">Copiar código</button>
+  </div>
+
+  <div class="card">
+    <p class="rotulo">URL completa de retorno</p>
+    <div class="valor" id="url">—</div>
+    <button id="copiar-url" type="button" class="sec">Copiar URL</button>
+  </div>
+
+  <ol>
+    <li>Copie o código acima.</li>
+    <li>Abra o painel do Farol de Achados.</li>
+    <li>Cole no campo de retorno da conexão com o Mercado Livre e salve.</li>
+  </ol>
+
+  <p class="nota">
+    O código é de uso único, expira em poucos minutos e só funciona no aplicativo que pediu a autorização.
+    Esta página não guarda nada e não envia dados para nenhum servidor.
+  </p>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var code = params.get("code") || "";
+  var state = params.get("state") || "";
+  var erro = params.get("error") || "";
+  var descricao = params.get("error_description") || "";
+
+  function texto(id, valor) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = valor || "—";
+  }
+
+  if (erro || !code) {
+    document.getElementById("estado").className = "estado erro";
+    document.getElementById("estado").textContent = "Autorização não concluída";
+    document.getElementById("titulo").textContent = "O Mercado Livre não devolveu um código.";
+    document.getElementById("explicacao").textContent =
+      "Volte ao painel, gere um novo link de autorização e tente outra vez. Se o problema continuar, confira se o aplicativo já foi aprovado no DevCenter.";
+    texto("code", erro || "sem código");
+    document.getElementById("bloco-codigo").style.display = "none";
+  }
+
+  texto("code", code);
+  texto("url", location.href);
+
+  function copiar(alvo, botao, rotulo) {
+    var conteudo = document.getElementById(alvo).textContent;
+    var feito = function () {
+      botao.textContent = "Copiado";
+      setTimeout(function () { botao.textContent = rotulo; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(conteudo).then(feito, function () { selecionar(alvo); });
+    } else {
+      selecionar(alvo);
+    }
+  }
+
+  function selecionar(id) {
+    var el = document.getElementById(id);
+    var faixa = document.createRange();
+    faixa.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(faixa);
+    document.execCommand && document.execCommand("copy");
+  }
+
+  var b1 = document.getElementById("copiar-code");
+  var b2 = document.getElementById("copiar-url");
+  if (b1) b1.addEventListener("click", function () { copiar("code", b1, "Copiar código"); });
+  if (b2) b2.addEventListener("click", function () { copiar("url", b2, "Copiar URL"); });
+
+  if (state) {
+    var nota = document.createElement("p");
+    nota.className = "nota";
+    nota.textContent = "state: " + state;
+    document.querySelector(".wrap").appendChild(nota);
+  }
+})();
+</script>
+</body>
+</html>
