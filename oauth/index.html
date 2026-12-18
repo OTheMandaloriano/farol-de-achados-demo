@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>Autorização recebida — Farol de Achados</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
@@ -30,7 +31,6 @@
   ol{padding-left:20px;color:var(--tinta2)}
   li{margin:6px 0}
   .nota{font-size:13px;color:var(--tinta3)}
-  a{color:#0A5B4E}
 </style>
 </head>
 <body>
@@ -72,12 +72,18 @@
   var code = params.get("code") || "";
   var state = params.get("state") || "";
   var erro = params.get("error") || "";
-  var descricao = params.get("error_description") || "";
+  var urlCompleta = location.href;
 
   function texto(id, valor) {
     var el = document.getElementById(id);
     if (el) el.textContent = valor || "—";
   }
+
+  // Remove code/state da barra de endereço para não vazar por referrer/histórico.
+  try {
+    var limpo = location.origin + location.pathname;
+    if (typeof history.replaceState === "function") history.replaceState(null, "", limpo);
+  } catch {}
 
   if (erro || !code) {
     document.getElementById("estado").className = "estado erro";
@@ -90,42 +96,24 @@
   }
 
   texto("code", code);
-  texto("url", location.href);
+  texto("url", urlCompleta);
 
-  function copiar(alvo, botao, rotulo) {
-    var conteudo = document.getElementById(alvo).textContent;
+  function copiar(conteudo, botao, rotulo) {
     var feito = function () {
       botao.textContent = "Copiado";
       setTimeout(function () { botao.textContent = rotulo; }, 1600);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(conteudo).then(feito, function () { selecionar(alvo); });
-    } else {
-      selecionar(alvo);
+      navigator.clipboard.writeText(conteudo).then(feito, function () {});
     }
-  }
-
-  function selecionar(id) {
-    var el = document.getElementById(id);
-    var faixa = document.createRange();
-    faixa.selectNodeContents(el);
-    var sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(faixa);
-    document.execCommand && document.execCommand("copy");
   }
 
   var b1 = document.getElementById("copiar-code");
   var b2 = document.getElementById("copiar-url");
-  if (b1) b1.addEventListener("click", function () { copiar("code", b1, "Copiar código"); });
-  if (b2) b2.addEventListener("click", function () { copiar("url", b2, "Copiar URL"); });
+  if (b1) b1.addEventListener("click", function () { copiar(code || "", b1, "Copiar código"); });
+  if (b2) b2.addEventListener("click", function () { copiar(urlCompleta, b2, "Copiar URL"); });
 
-  if (state) {
-    var nota = document.createElement("p");
-    nota.className = "nota";
-    nota.textContent = "state: " + state;
-    document.querySelector(".wrap").appendChild(nota);
-  }
+  // state não é exibido (evita exposição desnecessária); ele já está na URL completa copiada.
 })();
 </script>
 </body>
